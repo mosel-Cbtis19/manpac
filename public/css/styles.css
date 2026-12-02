@@ -1,0 +1,604 @@
+/* ==========================================================================
+   ManPac — Hoja de estilos Mobile-First
+   Reglas: unidades relativas únicamente para layouts/contenedores,
+   CSS Grid para estructura 2D, Flexbox con flex-wrap para componentes 1D.
+   ========================================================================== */
+
+:root {
+  --bg-deep: #050714;
+  --bg-cabinet: #0b1026;
+  --bg-card: #111836;
+  --maze-blue: #1d4ed8;
+  --maze-glow: rgba(37, 99, 235, 0.55);
+  --manpac-yellow: #ffd60a;
+  --pellet-peach: #ffb8ae;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-cyan: #22d3ee;
+  --border-subtle: rgba(148, 163, 184, 0.25);
+  --radius-md: 0.75rem;
+  --radius-sm: 0.45rem;
+  --font-arcade: "Courier New", Courier, monospace;
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  width: 100%;
+  background: radial-gradient(circle at top, #10193d 0%, var(--bg-deep) 70%);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  line-height: 1.45;
+  overflow-x: clip;
+}
+
+/* Contenedor principal (Mobile Base: 375px) */
+.app-shell {
+  width: 100%;
+  max-width: min(96vw, 75rem);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: clamp(0.65rem, 2.5vw, 1.5rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(0.75rem, 2.2vw, 1.25rem);
+}
+
+/* Cabecera con Flexbox envolvente */
+.arcade-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-cabinet);
+  border: 0.125rem solid var(--maze-blue);
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 1rem var(--maze-glow);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 35deg,
+    transparent 0deg 65deg,
+    var(--manpac-yellow) 65deg 360deg
+  );
+}
+
+.brand-title {
+  margin: 0;
+  font-family: var(--font-arcade);
+  font-size: clamp(1.25rem, 4.5vw, 1.75rem);
+  letter-spacing: 0.14em;
+  color: var(--manpac-yellow);
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.phase-badge {
+  font-family: var(--font-arcade);
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 0.0625rem solid var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.btn {
+  font-family: var(--font-arcade);
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 0.125rem solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background-color: var(--manpac-yellow);
+  color: #090d1f;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border-color: var(--maze-blue);
+}
+
+.btn-secondary:hover {
+  background-color: var(--maze-blue);
+}
+
+.sr-only {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  padding: 0;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Rejilla principal (1 columna en móvil) */
+.cabinet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.85rem, 2.5vw, 1.5rem);
+  align-items: start;
+}
+
+.game-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  width: 100%;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  background-color: var(--bg-cabinet);
+  border: 0.125rem solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+/* HUD superior */
+.hud-bar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.75rem;
+  background-color: rgba(5, 7, 20, 0.85);
+  border: 0.0625rem solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 3.5rem;
+}
+
+.hud-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.hud-value {
+  font-family: var(--font-arcade);
+  font-size: clamp(0.95rem, 3vw, 1.15rem);
+  color: var(--text-main);
+}
+
+.hud-mult {
+  color: var(--accent-cyan);
+}
+
+.hud-lives {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 1.3rem;
+}
+
+.life-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  display: inline-block;
+  background: conic-gradient(
+    from 35deg,
+    transparent 0deg 65deg,
+    var(--manpac-yellow) 65deg 360deg
+  );
+}
+
+/* Marco del laberinto: fluido, sin anchos fijos en px */
+.maze-frame {
+  position: relative;
+  width: 100%;
+  max-width: min(90vw, 48dvh, 28rem);
+  margin-inline: auto;
+  padding: 0.35rem;
+  background-color: #000000;
+  border: 0.1875rem solid var(--maze-blue);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 0 1.25rem var(--maze-glow);
+}
+
+#manpac-canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 19 / 21;
+  background-color: #000000;
+}
+
+.maze-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ready-text {
+  font-family: var(--font-arcade);
+  font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--manpac-yellow);
+  background-color: rgba(0, 0, 0, 0.72);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  transform: translateY(1.9rem);
+}
+
+.game-modal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(5, 7, 20, 0.88);
+  text-align: center;
+  z-index: 2;
+}
+
+.game-modal[hidden] {
+  display: none;
+}
+
+.modal-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-arcade);
+  font-size: clamp(1.1rem, 4vw, 1.45rem);
+  color: var(--manpac-yellow);
+}
+
+.modal-score {
+  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--text-main);
+}
+
+.score-form {
+  width: min(92%, 19rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.score-form input {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-arcade);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--text-main);
+  background-color: var(--bg-deep);
+  border: 0.125rem solid var(--maze-blue);
+  border-radius: var(--radius-sm);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.form-feedback {
+  margin: 0;
+  min-height: 1.1rem;
+  font-size: 0.78rem;
+  color: var(--accent-cyan);
+}
+
+/* Cruceta táctil (CSS Grid 3x3) */
+.touch-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(2.85rem, 3.5rem));
+  grid-template-rows: repeat(3, minmax(2.75rem, 3.25rem));
+  gap: 0.4rem;
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+.dpad-btn {
+  font-family: var(--font-arcade);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background-color: var(--bg-card);
+  border: 0.125rem solid var(--maze-blue);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.dpad-btn:active,
+.dpad-btn.is-active {
+  background-color: var(--maze-blue);
+  color: var(--manpac-yellow);
+}
+
+.dpad-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.dpad-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.dpad-center {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 0.85rem;
+  border-color: var(--border-subtle);
+}
+
+.dpad-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.dpad-down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+/* Panel lateral */
+.side-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.panel-card {
+  background-color: var(--bg-cabinet);
+  border: 0.0625rem solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+}
+
+.panel-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-arcade);
+  font-size: 1rem;
+  color: var(--accent-cyan);
+  letter-spacing: 0.05em;
+}
+
+.panel-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.panel-header-row .panel-title {
+  margin: 0;
+}
+
+.mult-pill {
+  font-family: var(--font-arcade);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(34, 211, 238, 0.14);
+  border: 0.0625rem solid var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55rem;
+}
+
+.setting-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.setting-field select {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  color: var(--text-main);
+  background-color: var(--bg-deep);
+  border: 0.0625rem solid var(--maze-blue);
+  border-radius: var(--radius-sm);
+}
+
+.setting-field select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.meme-banner {
+  margin: 0.7rem 0 0;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--font-arcade);
+  font-size: 0.78rem;
+  color: var(--manpac-yellow);
+  background-color: rgba(255, 214, 10, 0.08);
+  border: 0.0625rem dashed rgba(255, 214, 10, 0.4);
+  border-radius: var(--radius-sm);
+}
+
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+
+.legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.legend-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.swatch-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline: 0.2rem;
+  background-color: var(--pellet-peach);
+}
+
+.swatch-power {
+  background-color: var(--pellet-peach);
+  box-shadow: 0 0 0.4rem var(--pellet-peach);
+}
+
+.swatch-ghost {
+  border-radius: 0.45rem 0.45rem 0.1rem 0.1rem;
+  background-color: #ef4444;
+}
+
+.controls-hint,
+.panel-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.leaderboard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: var(--font-arcade);
+  font-size: 0.9rem;
+}
+
+.leaderboard-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background-color: rgba(5, 7, 20, 0.7);
+  border-radius: var(--radius-sm);
+}
+
+.arcade-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-block: 0.25rem;
+}
+
+.arcade-footer p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Breakpoint Tablet (>= 48rem / 768px)
+   ========================================================================== */
+@media (min-width: 48rem) {
+  .cabinet-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .maze-frame {
+    max-width: min(52vw, 56dvh, 30rem);
+  }
+}
+
+/* ==========================================================================
+   Breakpoint Escritorio (>= 64rem / 1024px y 1440px)
+   ========================================================================== */
+@media (min-width: 64rem) {
+  .cabinet-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .maze-frame {
+    max-width: min(46vw, 66dvh, 34rem);
+  }
+
+  .touch-controls {
+    grid-template-columns: repeat(3, minmax(2.5rem, 3rem));
+    grid-template-rows: repeat(3, minmax(2.4rem, 2.75rem));
+  }
+}

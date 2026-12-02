@@ -1,0 +1,13 @@
+{
+  "name": "manpac",
+  "version": "0.1.0",
+  "description": "ManPac - Juego arcade retro full-stack estilo clásico con diseño Mobile-First",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "npx --yes serve public"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ManPac — Arcade Clásico</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="arcade-header">
+      <div class="brand-group">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">MANPAC</h1>
+          <p class="brand-subtitle">Edición Arcade Clásico</p>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="Acciones principales">
+        <span class="phase-badge">Fase 5 · Memes & Retos</span>
+        <button type="button" class="btn btn-secondary" id="btn-sound" aria-pressed="false">Sonido: ON</button>
+        <button type="button" class="btn btn-primary" id="btn-start">Iniciar</button>
+      </nav>
+    </header>
+
+    <main class="cabinet-grid">
+      <section class="game-stage" aria-label="Zona de juego">
+        <div class="hud-bar" aria-live="polite">
+          <div class="hud-item">
+            <span class="hud-label">Puntos</span>
+            <strong class="hud-value" id="hud-score">0000</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Récord</span>
+            <strong class="hud-value" id="hud-highscore">0000</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Nivel</span>
+            <strong class="hud-value" id="hud-level">01</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Mult.</span>
+            <strong class="hud-value hud-mult" id="hud-multiplier">×1.69</strong>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Vidas</span>
+            <strong class="hud-value hud-lives" id="hud-lives" aria-label="3 vidas">
+              <span class="life-dot" aria-hidden="true"></span>
+              <span class="life-dot" aria-hidden="true"></span>
+              <span class="life-dot" aria-hidden="true"></span>
+            </strong>
+          </div>
+        </div>
+
+        <div class="maze-frame">
+          <canvas
+            id="manpac-canvas"
+            width="380"
+            height="420"
+            role="img"
+            aria-label="Tablero clásico de ManPac con laberinto, puntos, píldoras de poder y cuatro fantasmas"
+          ></canvas>
+          <div class="maze-overlay" id="maze-status">
+            <span class="ready-text">¡LISTO!</span>
+          </div>
+          <div class="game-modal" id="game-over-modal" hidden>
+            <h2 class="modal-title" id="modal-title">FIN DEL JUEGO</h2>
+            <p class="modal-score">Puntaje final: <strong id="final-score">0</strong></p>
+            <form class="score-form" id="score-form">
+              <label class="sr-only" for="player-alias">Alias del jugador</label>
+              <input
+                type="text"
+                id="player-alias"
+                name="player"
+                maxlength="12"
+                placeholder="TU ALIAS (EJ. PAC)"
+                autocomplete="nickname"
+                required
+              >
+              <div class="modal-actions">
+                <button type="submit" class="btn btn-primary" id="btn-save-score">Guardar</button>
+                <button type="button" class="btn btn-secondary" id="btn-play-again">Jugar de nuevo</button>
+              </div>
+              <p class="form-feedback" id="score-feedback" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="touch-controls" aria-label="Controles táctiles">
+          <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Mover arriba">▲</button>
+          <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Mover a la izquierda">◀</button>
+          <button type="button" class="dpad-btn dpad-center" id="btn-pause" aria-label="Pausar juego">II</button>
+          <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Mover a la derecha">▶</button>
+          <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Mover abajo">▼</button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Información del juego y ranking">
+        <section class="panel-card">
+          <div class="panel-header-row">
+            <h2 class="panel-title">Ajustes & Retos</h2>
+            <span class="mult-pill" id="settings-mult-badge">×1.69 pts</span>
+          </div>
+          <div class="settings-grid">
+            <label class="setting-field">
+              <span>Velocidad</span>
+              <select id="setting-speed">
+                <option value="chill">Lenta (0.75×)</option>
+                <option value="normal" selected>Normal (1.25×)</option>
+                <option value="turbo">Turbo (2.00×)</option>
+                <option value="chaos">Caos (2.75×)</option>
+              </select>
+            </label>
+            <label class="setting-field">
+              <span>Dificultad</span>
+              <select id="setting-difficulty">
+                <option value="easy">Fácil (0.85×)</option>
+                <option value="classic" selected>Clásica (1.35×)</option>
+                <option value="nightmare">Pesadilla (2.25×)</option>
+              </select>
+            </label>
+            <label class="setting-field">
+              <span>Reto Extra</span>
+              <select id="setting-challenge">
+                <option value="standard" selected>Estándar (1.00×)</option>
+                <option value="flashlight">Modo Linterna (1.75×)</option>
+                <option value="oneLife">1 Vida Súbita (2.00×)</option>
+                <option value="noPower">Sin Píldoras (2.25×)</option>
+              </select>
+            </label>
+          </div>
+          <p class="meme-banner" id="meme-banner" aria-live="polite">
+            15 sonidos meme originales listos.
+          </p>
+        </section>
+
+        <section class="panel-card">
+          <h2 class="panel-title">Cómo Jugar</h2>
+          <ul class="legend-list">
+            <li><span class="legend-swatch swatch-dot" aria-hidden="true"></span> Punto clásico: +10 pts</li>
+            <li><span class="legend-swatch swatch-power" aria-hidden="true"></span> Píldora de poder: +50 pts y fantasmas vulnerables</li>
+            <li><span class="legend-swatch swatch-ghost" aria-hidden="true"></span> Evita a los 4 fantasmas o cázalos en modo azul</li>
+          </ul>
+          <p class="controls-hint" id="control-feedback">
+            Usa la cruceta táctil en móvil o las flechas / WASD en escritorio.
+          </p>
+        </section>
+
+        <section class="panel-card">
+          <h2 class="panel-title">Top Arcade</h2>
+          <ol class="leaderboard-list" id="leaderboard-preview">
+            <li><span>1. PAC</span><strong>12,400</strong></li>
+            <li><span>2. NEO</span><strong>9,850</strong></li>
+            <li><span>3. BIT</span><strong>7,200</strong></li>
+          </ol>
+          <p class="panel-note" id="leaderboard-status">Conectando con la API de récords...</p>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="arcade-footer">
+      <p>ManPac Arcade · Diseño Mobile-First (375px / 768px / 1440px)</p>
+    </footer>
+  </div>
+
+  <script defer src="./js/retro-audio.js"></script>
+  <script defer src="./js/manpac-engine.js"></script>
+</body>
+</html>
